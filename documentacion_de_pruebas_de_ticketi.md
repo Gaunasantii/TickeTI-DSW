@@ -118,3 +118,75 @@ Las pruebas del backend usan **Vitest**. En general, reemplazan los DAOs por moc
   ```
 
 > **Requisitos de entorno:** La configuración de Playwright en `playwright.config.ts` inicia el servidor del frontend y define Chromium, Firefox y WebKit. Para que los flujos E2E que usan autenticación y tickets funcionen, también deben estar activos el backend y la base de datos con los datos de prueba necesarios.
+
+>Resultado de las ejecuciones
+>Backend
+>Se ejecutaron las pruebas automatizadas del backend utilizando Vitest.
+>Comando ejecutado: npx vitest run
+>
+>Resultado obtenido:
+>Archivos de pruebas ejecutados: 4
+
+Archivos aprobados: 4
+
+Pruebas ejecutadas: 29
+
+Pruebas aprobadas: 29
+
+Pruebas fallidas: 0
+
+Duración: 3,72 segundos
+
+
+
+estado.service.spec.ts                      10   Correcto
+
+categoria.controller.integration.test.ts    7   Correcto
+
+ticket.controller.spec.ts                   11   Correcto
+
+person.service.spec.ts                      1   Correcto
+
+Total                                       29
+
+
+
+Frontend
+
+Se ejecutaron las pruebas de integración del frontend utilizando Vitest.
+Comando ejecutado npx vitest run
+
+Resultado obtenido:
+Archivos de pruebas ejecutados: 1
+
+Archivos aprobados: 1
+
+Pruebas ejecutadas: 4
+
+Pruebas aprobadas: 4
+
+Pruebas fallidas: 0
+
+Duración total: 37,31 segundos
+
+
+Detalle de los resultados:
+
+
+Caso de prueba                             Resultado
+
+Listar las categorías correctamente        Aprobado
+
+Crear una nueva categoría                  Aprobado
+
+Actualizar una categoría existente         Aprobado
+
+Eliminar una categoría correctamente       Aprobado
+
+Total                                      4 de 4 aprobadas
+
+
+Conclusión: Las pruebas de integración de categorías del frontend finalizaron satisfactoriamente. Se comprobó el funcionamiento de las operaciones de listado, creación, actualización y eliminación mediante peticiones HTTP simuladas. Por lo tanto, las cuatro pruebas definidas para este módulo fueron aprobadas.
+
+
+ 
