@@ -37,7 +37,7 @@ Las pruebas del backend usan **Vitest**. En general, reemplazan los DAOs por moc
   * Actualizar un estado existente y manejar el caso en que no se encuentra.
   * Eliminar un estado personalizado, manejar el caso en que no existe y rechazar la eliminación de un estado base.
 
-> Se verifica que el servicio invoque el DAO con los argumentos esperados y que responda con los datos correspondientes.
+> **Nota:** Se verifica que el servicio invoque el DAO con los argumentos esperados y que responda con los datos correspondientes.
 
 ### Personas: servicio
 * **Archivo:** `person.service.spec.ts`
@@ -117,76 +117,64 @@ Las pruebas del backend usan **Vitest**. En general, reemplazan los DAOs por moc
   npm run test:e2e
   ```
 
+> **Nota:** Los comandos también pueden ejecutarse con `pnpm` (por ejemplo, `pnpm test:integration` y `pnpm test:e2e`).
+
 > **Requisitos de entorno:** La configuración de Playwright en `playwright.config.ts` inicia el servidor del frontend y define Chromium, Firefox y WebKit. Para que los flujos E2E que usan autenticación y tickets funcionen, también deben estar activos el backend y la base de datos con los datos de prueba necesarios.
 
->Resultado de las ejecuciones
->Backend
->Se ejecutaron las pruebas automatizadas del backend utilizando Vitest.
->Comando ejecutado: npx vitest run
->
->Resultado obtenido:
->Archivos de pruebas ejecutados: 4
+---
 
-Archivos aprobados: 4
+## Resultado de las ejecuciones
 
-Pruebas ejecutadas: 29
+### Backend
 
-Pruebas aprobadas: 29
+Se ejecutaron las pruebas automatizadas del backend con Vitest.
 
-Pruebas fallidas: 0
+* **Comando ejecutado:** `npx vitest run`
+* **Archivos de pruebas:** 4 ejecutados, 4 aprobados
+* **Pruebas:** 29 ejecutadas, 29 aprobadas, 0 fallidas
+* **Duración:** 3,72 segundos
 
-Duración: 3,72 segundos
+| Archivo                                    | Pruebas | Resultado |
+|--------------------------------------------|---------|-----------|
+| `estado.service.spec.ts`                   | 10      | Correcto  |
+| `categoria.controller.integration.test.ts` | 7       | Correcto  |
+| `ticket.controller.spec.ts`                | 11      | Correcto  |
+| `person.service.spec.ts`                   | 1       | Correcto  |
+| **Total**                                  | **29**  |           |
 
+### Frontend: integración de categorías
 
+Se ejecutaron las pruebas de integración del frontend con Vitest.
 
-estado.service.spec.ts                      10   Correcto
+* **Comando ejecutado:** `pnpm test:integration`
+* **Archivos de pruebas:** 1 ejecutado, 1 aprobado
+* **Pruebas:** 4 ejecutadas, 4 aprobadas, 0 fallidas
+* **Duración total:** 4,38 segundos
 
-categoria.controller.integration.test.ts    7   Correcto
+| Caso de prueba                         | Resultado            |
+|----------------------------------------|----------------------|
+| Listar las categorías correctamente    | Aprobado             |
+| Crear una nueva categoría              | Aprobado             |
+| Actualizar una categoría existente     | Aprobado             |
+| Eliminar una categoría correctamente   | Aprobado             |
+| **Total**                              | **4 de 4 aprobadas** |
 
-ticket.controller.spec.ts                   11   Correcto
+**Conclusión:** las pruebas de integración de categorías finalizaron satisfactoriamente. Se comprobó el funcionamiento de las operaciones de listado, creación, actualización y eliminación mediante peticiones HTTP simuladas.
 
-person.service.spec.ts                      1   Correcto
+### Frontend: pruebas E2E (Playwright)
 
-Total                                       29
+Se ejecutaron las pruebas end-to-end con Playwright.
 
+* **Comando ejecutado:** `pnpm test:e2e` (equivale a `npx playwright test`)
+* **Pruebas:** 21 ejecutadas con 6 workers, 21 aprobadas, 0 fallidas
+* **Duración total:** 20,4 segundos
+* **Alcance:** 7 pruebas definidas, ejecutadas en 3 navegadores (Chromium, Firefox y WebKit), lo que da 21 ejecuciones.
 
+| Archivo           | Pruebas definidas          | Cobertura                                                                                |
+|-------------------|----------------------------|------------------------------------------------------------------------------------------|
+| `auth.spec.ts`    | 4                          | Redirección sin sesión, login de usuario y técnico, acceso restringido al panel técnico |
+| `tickets.spec.ts` | 2                          | Creación de un ticket y toma del ticket por un técnico                                   |
+| `example.spec.ts` | 1                          | Navegación de inicio al formulario de login                                              |
+| **Total**         | **7 × 3 navegadores = 21** |                                                                                          |
 
-Frontend
-
-Se ejecutaron las pruebas de integración del frontend utilizando Vitest.
-Comando ejecutado npx vitest run
-
-Resultado obtenido:
-Archivos de pruebas ejecutados: 1
-
-Archivos aprobados: 1
-
-Pruebas ejecutadas: 4
-
-Pruebas aprobadas: 4
-
-Pruebas fallidas: 0
-
-Duración total: 37,31 segundos
-
-
-Detalle de los resultados:
-
-
-Caso de prueba                             Resultado
-
-Listar las categorías correctamente        Aprobado
-
-Crear una nueva categoría                  Aprobado
-
-Actualizar una categoría existente         Aprobado
-
-Eliminar una categoría correctamente       Aprobado
-
-Total                                      4 de 4 aprobadas
-
-
-Conclusión: Las pruebas de integración de categorías del frontend finalizaron satisfactoriamente. Se comprobó el funcionamiento de las operaciones de listado, creación, actualización y eliminación mediante peticiones HTTP simuladas. Por lo tanto, las cuatro pruebas definidas para este módulo fueron aprobadas.
-
-
- 
+**Conclusión:** los flujos de autenticación, control de acceso y gestión de tickets se completaron correctamente en los tres navegadores.
