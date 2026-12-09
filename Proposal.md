@@ -4,7 +4,6 @@
 ### Integrantes
 * 53808 - Villalba, German Agustin
 * 51207 - Gauna, Santiago
-* 44971 - Román, Gastón Nicolás
 * 51276 - Jordan, Nicolas
 
 ### Repositorios
@@ -16,7 +15,7 @@ Aplicación de tipo Helpdesk con sistema de tickets agrupados por categoría y/o
 
 ### Modelo
 
-<img width="887" height="788" alt="Modelo_usuario_rol drawio" src="https://github.com/user-attachments/assets/2d1e1327-0883-4f7f-afdd-15a55e595b79" />
+[Link al Modelo](https://drive.google.com/file/d/1TTASr6qYMNAaap6kCXzykvyuBbd7hI4a/view?usp=sharing)
 
 ## Alcance Funcional 
 
@@ -35,7 +34,7 @@ Aplicación de tipo Helpdesk con sistema de tickets agrupados por categoría y/o
 
 |Req|Detalle|
 |:-|:-|
-|CRUD |1. CRUD Categoria Ticket<br>2. CRUD Prioridad Ticket<br>3. CRUD Usuario<br>4. CRUD Tecnico<br>5. CRUD Ticket<br>6. CRUD Oficina|
+|CRUD |1. CRUD Categoria Ticket<br>2. CRUD Prioridad Ticket<br>3. CRUD Usuario<br>4. CRUD Tecnico<br>5. CRUD Ticket<br>6. CRUD Oficina <br>7.CRUD Asignacion|
 |CUU/Epic|1. Realizar el alta de un ticket<br>2. Registrar la solucion de un ticket|
 
 
@@ -45,4 +44,4 @@ Aplicación de tipo Helpdesk con sistema de tickets agrupados por categoría y/o
 |:-|:-|
 |Listados |1. Ticket filtrado por Usuario,muestra nroTicket, Prioridad,  estado y Descripccion <br> 2. Ticket filtrado por Prioridad,muestra nroTicket, DniUsuario, estado y Descripccion|
 |CUU/Epic||
-|Otros|1. Envio de notificaciones via telefono a tecnicos cuando un ticket asignado se encuentre proximo a su fecha limite
+|Otros|1. Vencimiento automatico de asignaciones en base a su tiempo limite de resolucion.
